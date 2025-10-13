@@ -8,21 +8,23 @@ echo "--- Starting build process ---"
 # -- Backend Dependencies --
 echo ">>> Installing backend dependencies..."
 pip install --upgrade pip
-pip install -r backend/requirements.txt
+pip install -r poump/backend/requirements.txt
 echo "--- Backend dependencies installed successfully ---"
 
 
 # -- Frontend Build --
 echo ">>> Installing frontend dependencies and building the frontend..."
-cd frontend
+cd poump/frontend
 npm install
 npm run build
-cd ..
+cd ../..
 echo "--- Frontend built successfully ---"
 
 # -- Database Migrations --
 echo ">>> Running database migrations..."
-alembic -c backend/alembic.ini upgrade head
+# Set the python path to include the backend directory
+export PYTHONPATH=$PYTHONPATH:$(pwd)/poump/backend
+alembic -c poump/backend/alembic.ini upgrade head
 echo "--- Database migrations completed successfully ---"
 
 echo "--- Build process completed successfully ---"
