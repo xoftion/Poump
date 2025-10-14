@@ -11,3 +11,4 @@ apscheduler
 requests
 python-jose[cryptography]
 passlib
+email-validator
