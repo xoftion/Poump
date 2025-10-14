@@ -10,3 +10,4 @@ python-dotenv
 apscheduler
 requests
 python-jose[cryptography]
+passlib
