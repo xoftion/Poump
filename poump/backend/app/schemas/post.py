@@ -25,7 +25,7 @@ class PostInDBBase(PostBase):
     updated_at: datetime.datetime
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 # Schema for returning a Post from the API
 class Post(PostInDBBase):
