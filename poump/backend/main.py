@@ -57,8 +57,7 @@ if settings.BACKEND_CORS_ORIGINS:
 
 app.include_router(api_router, prefix=settings.API_V1_STR)
 
-# Serve static files from the 'public' directory, which will contain the Next.js build
-app.mount("/_next/static", StaticFiles(directory="public/static"), name="static")
+# Serve static files from the 'public' directory, which contains the Next.js build
 app.mount("/", StaticFiles(directory="public", html=True), name="public")
 
 
